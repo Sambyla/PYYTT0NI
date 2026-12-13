@@ -1,3 +1,4 @@
+from importlib.resources import files
 import tkinter as tk #customisable input window which accepts unicode unlike terminal
 
 import os #im using this to manipulate files
@@ -7,6 +8,7 @@ from exep import (optionhandl)
 from filehandlr import get_output_folder, get_input_folder, get_unique_filename
 
 def greetings():
+    print("\n")
     print("Greetings fellow user! I welcome you to my text cleaner. Please select from following options an action of what do you want to proceed with\n")
 
 def options():
@@ -20,6 +22,7 @@ def info():
 
 #main handler will follow things to right places
 def mainhandlr(x):
+    x = int(x)
     if x == 2:
         cleartext()
         return
@@ -63,13 +66,12 @@ def cleartext():
 
         root.destroy()
 
-        print("\n If you want to save this as a file you can input following\n1. to return to main selection\n2. you can save this as a file")
-        
         while True:
             try:
-                uinp=int(input("Input your selection: \n"))
+                print("If you want to save this as a file you can input following\n1. to return to main selection\n2. you can save this as a file")
+                uinp=input("Input your selection: \n")
                 optionhandl(uinp, 3)
-
+                uinp = int(uinp)
             except ValueError as error:
                 print(error)
                 continue
@@ -77,6 +79,7 @@ def cleartext():
                 return
             else:
                 savetoafile(cleaned)
+                return
 
     print("Please write or paste a maximum of 2048 characters.")
     tk.Button(root, text="Copy test text", command=copy_test).pack() # tk buttons
@@ -133,30 +136,33 @@ def clearfile():
         print("The input folder could not be found.")
         return
 
-    # Find all .txt files
-    files = []
-
-    for filename in os.listdir(inboundfolder):
-        if filename.lower().endswith(".txt"):
-            files.append(filename)
-            print(f"{len(files)}. Found file: {filename}")
-
-    if not files:
-        print("Didn't find any .txt files.")
-        return
 
     # Ask the user to select a file
-    try:
-        inp = int(input("Please type the number of the file you want to clean: \n"))
-    except ValueError:
-        print("Please enter a valid number.")
-        return
+    while True:
+    # Find all .txt files
+        files = []
+        print("1. Return to main selection")
+        for filename in os.listdir(inboundfolder):
+            if filename.lower().endswith(".txt"):
+                files.append(filename)
+                print(f"{len(files)+1}. Found file: {filename}")
 
-    if not 1 <= inp <= len(files):
-        print("Invalid selection.")
-        return
+        if not files:
+            print("Didn't find any .txt files.")
+            return
 
-    selected_file = files[inp - 1]
+        try:
+            inp = input("Please type the number of the file you want to clean or 1 to return to main selection: \n")
+            if inp == '1':
+                return
+            optionhandl(inp, len(files) + 2) 
+            inp = int(inp)
+            break
+        except ValueError as error:
+            print(error)
+            continue
+
+    selected_file = files[inp - 2]
     input_path = os.path.join(inboundfolder, selected_file)
 
     # Read the selected file

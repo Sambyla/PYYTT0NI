@@ -1,8 +1,8 @@
-def optionhandl(x,y):
-    if not isinstance(x,int):
-        raise ValueError("Input wasnt a number")
-    elif x not in range(1,y):
-        raise ValueError("Input wasnt in the range of options")
-    elif x == "" or x == None:
-            raise ValueError("Input wasnt in the range of options")
+def optionhandl(x, y):
+    try:
+        x = int(x) #we have to convert the input to an integer because it is a string by default
+    except ValueError:
+        raise ValueError("Your input wasnt a number")
+    if x not in range(1, y):
+        raise ValueError("Your input wasnt in the range of options")
     return x

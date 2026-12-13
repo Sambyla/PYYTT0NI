@@ -7,11 +7,14 @@ while True:
     options()
     
     try:
-        startselec= int(input("Please type out your choice of action: "+"\n"))
+        startselec= input("Please type out your choice of action: ")
+        print("\n")
         optionhandl(startselec, 4)# 4 but since it starts at 0, it represents the amount of options the user allowed to have
+        startselec = int(startselec)
 
     except ValueError as error:
-        print("Something went wrong with your input. Please try again.\n")
+        # print("Something went wrong with your input. Please try again.\n")
+        print(error)
         continue
 
     if startselec == 1:
