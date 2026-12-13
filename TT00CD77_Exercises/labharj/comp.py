@@ -67,7 +67,7 @@ def cleartext():
         
         while True:
             try:
-                uinp=int(input("Input your selection: "))
+                uinp=int(input("Input your selection: \n"))
                 optionhandl(uinp, 3)
 
             except ValueError as error:
@@ -147,7 +147,7 @@ def clearfile():
 
     # Ask the user to select a file
     try:
-        inp = int(input("Please type the number of the file you want to clean: "))
+        inp = int(input("Please type the number of the file you want to clean: \n"))
     except ValueError:
         print("Please enter a valid number.")
         return
